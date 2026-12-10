@@ -203,7 +203,7 @@
     c.fillStyle = "#1c1f5c"; c.font = "700 36px " + F; c.fillText(fit(c, d.job, maxW), x0, 444);
     c.fillStyle = "#5a6a85"; c.font = "600 26px " + F; c.fillText("말투", x0, 502);
     c.fillStyle = "#1c1f5c"; c.font = "700 36px " + F; c.fillText(fit(c, d.tone, maxW), x0, 548);
-    var pills = ["더한 규칙 " + d.rules + "개", "끝낸 걸음 " + d.done + "개"], px = x0;
+    var pills = ["추가한 규칙 " + d.rules + "개", "끝낸 활동 " + d.done + "개"], px = x0;
     c.font = "700 28px " + F;
     pills.forEach(function (p) {
       var w = c.measureText(p).width + 44;
@@ -321,7 +321,7 @@
           fld("말투", chipsHTML("tone", D.tones.map(function (t) { return t.name; }))) +
           '</div><div class="pf-prev">' + DX("div", "pbox manualbox", manualHTML) + "</div></div>";
       case "about":
-        return '<label class="fld"><span class="fl">나는 누구</span><textarea class="in big" data-var="about" rows="6" placeholder="여기에 붙여 넣습니다">' + esc(fieldVal("about")) + "</textarea></label>";
+        return '<label class="fld"><span class="fl">내 소개</span><textarea class="in big" data-var="about" rows="6" placeholder="여기에 붙여 넣습니다">' + esc(fieldVal("about")) + "</textarea></label>";
       case "tests": {
         var tpl1 = function () { var o = jobObj(); return o ? o.t1 : "{{job}} 관련해서 이번 주에 뭐부터 하면 좋을까?"; };
         var tpl2 = function () { var o = jobObj(); return o ? o.t2 : "지금 바로 할 수 있는 일 하나를 정해 줘."; };
@@ -335,7 +335,7 @@
       }
       case "rules":
         return '<div class="rules"><div class="chips">' + D.ruleChips.map(function (r, k) { return '<button type="button" class="chip" data-act="ruleChip" data-i="' + k + '" aria-pressed="' + (S.rules.indexOf(r) >= 0) + '">' + esc(r) + "</button>"; }).join("") + "</div>" +
-          '<div class="rin"><input class="in" id="ruleIn" maxlength="80" autocomplete="off" placeholder="직접 쓰고 Enter" aria-label="더할 규칙">' +
+          '<div class="rin"><input class="in" id="ruleIn" maxlength="80" autocomplete="off" placeholder="직접 쓰고 Enter" aria-label="추가할 규칙">' +
           '<button type="button" class="btn primary" data-act="ruleAdd">규칙 더하기</button></div>' +
           DX("div", "pbox rprev", section4HTML) +
           DX("ul", "rlist", function () {
@@ -367,7 +367,7 @@
         return '<div class="morning"><div class="pbox">' + mk(D.morningLine, false) + "</div>" +
           DX("div", "mrow", function () {
             return S.morning
-              ? '<span class="okchip">' + ICON.check + '설명서 3번에 더했습니다</span><button type="button" class="btn ghost" data-act="morn">빼기</button>'
+              ? '<span class="okchip">' + ICON.check + '설명서 3번에 추가했습니다</span><button type="button" class="btn ghost" data-act="morn">빼기</button>'
               : '<button type="button" class="btn primary" data-act="morn">설명서에 더하기</button>';
           }) + "</div>";
       case "card":
@@ -457,7 +457,7 @@
       var label = sec.n >= 1 && sec.n <= 6 ? String(sec.n) : sec.name;
       var dots = ss.map(function (s) { return '<i class="d' + (S.done[s.id] ? " on" : "") + (s.id === S.cur ? " here" : "") + '"></i>'; }).join("");
       return '<li><button type="button" class="seg-tab' + (sec.n === cs ? " cur" : "") + (nd === ss.length ? " full" : "") + '" data-act="sec" data-n="' + sec.n + '"' +
-        (sec.n === cs ? ' aria-current="step"' : "") + ' aria-label="' + esc(tagText(sec)) + ", " + ss.length + "걸음 중 " + nd + '개 끝냄">' +
+        (sec.n === cs ? ' aria-current="step"' : "") + ' aria-label="' + esc(tagText(sec)) + ", " + ss.length + "개 중 " + nd + '개 끝냄">' +
         '<span class="sn">' + esc(label) + "</span>" + (sec.n >= 1 && sec.n <= 6 ? '<span class="sname">' + esc(fill(sec.name, "text")) + "</span>" : "") +
         '<span class="dots">' + dots + "</span></button></li>";
     }).join("") + "</ol>";
