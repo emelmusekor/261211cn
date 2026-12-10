@@ -312,8 +312,8 @@ textarea.in.big { min-height: 170px; font-size: 1.1rem; }
 .brow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .bname { width: 9em; flex: none; }
 .bcount { color: #5b6480; font-size: .95rem; }
-.blist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 420px; overflow: auto; }
-.bitem { background: #f4f7fb; border-radius: 12px; padding: 10px 14px; }
+.blist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; align-items: start; max-height: 520px; overflow: auto; }
+.bitem { background: #fff; border: 1px solid #cfe0f1; border-top: 5px solid var(--blue, #0b8fd9); border-radius: 12px; padding: 10px 14px; box-shadow: 0 2px 6px rgba(28,31,92,.08); }
 .bhead { display: flex; gap: 10px; align-items: baseline; font-size: .9rem; color: #5b6480; }
 .bhead b { color: var(--navy); font-size: 1rem; }
 .btext { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }

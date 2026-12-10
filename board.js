@@ -7,8 +7,11 @@
     var list = box.querySelector(".blist"), topic = "s" + box.getAttribute("data-topic");
     fetch(URL + "?topic=" + encodeURIComponent(topic)).then(function (r) { return r.json(); }).then(function (j) {
       if ("s" + box.getAttribute("data-topic") !== topic) return;
+      var items = ((j && j.items) || []).filter(function (it) { return it.at >= (window.BOARD_SINCE || 0); });
+      var sig = items.length + ":" + (items[0] ? items[0].at : 0);
+      if (box.getAttribute("data-sig") === sig) return;
+      box.setAttribute("data-sig", sig);
       list.textContent = "";
-      var items = (j && j.items) || [];
       box.querySelector(".bcount").textContent = items.length ? items.length + "개" : "아직 글이 없습니다";
       items.forEach(function (it) {
         var li = el("li", "bitem");
@@ -27,9 +30,9 @@
     var name = el("input", "in bname"); name.maxLength = 20; name.placeholder = "별명"; name.setAttribute("aria-label", "별명");
     try { name.value = localStorage.getItem("board_name") || ""; } catch (e) {}
     var ta = el("textarea", "in btx"); ta.rows = 3; ta.maxLength = 3000; ta.placeholder = "여기에 씁니다. 길게 써도 됩니다."; ta.setAttribute("aria-label", "글");
-    var row = el("div", "brow"), send = el("button", "btn primary", "올리기"), re = el("button", "btn", "새로 보기"), cnt = el("span", "bcount", "");
+    var row = el("div", "brow"), send = el("button", "btn primary", "올리기"), re = el("button", "btn", "새로 보기"), all = el("a", "btn", "전체 보드"), cnt = el("span", "bcount", "");
     send.type = "button"; re.type = "button";
-    row.appendChild(name); row.appendChild(send); row.appendChild(re); row.appendChild(cnt);
+    row.appendChild(name); row.appendChild(send); row.appendChild(re); all.href = "board.html"; all.target = "_blank"; all.rel = "noopener"; row.appendChild(all); row.appendChild(cnt);
     box.appendChild(ta); box.appendChild(row); box.appendChild(el("ul", "blist"));
     re.addEventListener("click", function () { load(box); });
     send.addEventListener("click", function () {
@@ -46,6 +49,14 @@
     });
     load(box);
   }
+  setInterval(function () {
+    if (!URL || document.hidden) return;
+    var bs = document.querySelectorAll(".board[data-on]");
+    for (var i = 0; i < bs.length; i++) {
+      var r = bs[i].getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) load(bs[i]);
+    }
+  }, 8000);
   function scan() { var bs = document.querySelectorAll(".board"); for (var i = 0; i < bs.length; i++) build(bs[i]); }
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", scan); scan();

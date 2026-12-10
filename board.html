@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전체 보드 · 내 에이전트 만들기</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+body { margin: 0; background: #f4f7fb; }
+.bb-top { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: #1c1f5c; color: #fff; }
+.bb-top h1 { margin: 0; font-size: 1.3rem; }
+.bb-top a { color: #fff; margin-left: auto; }
+.bb-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px 0; }
+.bb-tabs button { border: 2px solid #1c1f5c; background: #fff; color: #1c1f5c; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit; }
+.bb-tabs button.on { background: #1c1f5c; color: #fff; }
+.bb-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: 14px; padding: 16px 20px 40px; overflow-x: auto; align-items: start; }
+.bb-cols.one { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.bb-col { background: #dcecf9; border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.bb-cols.one .bb-col { display: contents; }
+.bb-cols.one .bb-col h2 { display: none; }
+.bb-col h2 { margin: 0; font-size: 1.05rem; color: #1c1f5c; }
+.bb-col h2 span { font-weight: 500; color: #5b6480; margin-left: 6px; }
+.bb-col .bitem { font-size: 1.05rem; }
+.bb-new { animation: bbin .6s ease; }
+@keyframes bbin { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="bb-top"><h1>전체 보드</h1><span id="bbTotal"></span><a href="./">자료로 돌아가기</a></div>
+<div class="bb-tabs" id="bbTabs"></div>
+<div class="bb-cols" id="bbCols"></div>
+<script src="board-config.js?v=14"></script>
+<script>
+(function () {
+  var URL = window.BOARD_URL || "", SINCE = window.BOARD_SINCE || 0;
+  var T = [["0-2", "대신 해 주면 좋겠다 싶은 일"], ["0-4", "Muse에게 시킨 일"], ["3-3", "내가 추가한 규칙"], ["3-7", "점수가 오른 말"], ["5-5", "가져오고 싶은 아이디어"], ["7-2", "O·V·T 세 줄"]];
+  var cols = document.getElementById("bbCols"), tabs = document.getElementById("bbTabs"), seen = {}, counts = {}, pick = "";
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function hm(ms) { var d = new Date(ms); function p(n) { return (n < 10 ? "0" : "") + n; } return p(d.getHours()) + ":" + p(d.getMinutes()); }
+  function tab(id, name) {
+    var b = el("button", id === pick ? "on" : "", name); b.type = "button";
+    b.addEventListener("click", function () { pick = id; draw(); });
+    tabs.appendChild(b);
+  }
+  function draw() {
+    tabs.textContent = ""; tab("", "모두");
+    T.forEach(function (t) { tab(t[0], t[0] + " " + t[1]); });
+    cols.className = "bb-cols" + (pick ? " one" : "");
+    T.forEach(function (t) { document.getElementById("c" + t[0]).style.display = (!pick || pick === t[0]) ? "" : "none"; });
+  }
+  T.forEach(function (t) {
+    var c = el("section", "bb-col"); c.id = "c" + t[0];
+    var h = el("h2", null, t[0] + " " + t[1]); h.appendChild(el("span", null, "")); c.appendChild(h);
+    cols.appendChild(c);
+  });
+  draw();
+  function load(t, first) {
+    fetch(URL + "?topic=" + encodeURIComponent("s" + t[0])).then(function (r) { return r.json(); }).then(function (j) {
+      var items = ((j && j.items) || []).filter(function (it) { return it.at >= SINCE; });
+      var c = document.getElementById("c" + t[0]), h = c.querySelector("h2");
+      counts[t[0]] = items.length; h.querySelector("span").textContent = items.length + "개";
+      var sum = 0; for (var k in counts) sum += counts[k];
+      document.getElementById("bbTotal").textContent = "글 " + sum + "개";
+      for (var i = items.length - 1; i >= 0; i--) {
+        var it = items[i], key = t[0] + "|" + it.at + "|" + it.name;
+        if (seen[key]) continue; seen[key] = 1;
+        var li = el("div", "bitem" + (first ? "" : " bb-new"));
+        var hd = el("div", "bhead"); hd.appendChild(el("b", null, it.name)); hd.appendChild(el("span", null, hm(it.at)));
+        li.appendChild(hd); li.appendChild(el("p", "btext", it.text));
+        h.insertAdjacentElement("afterend", li);
+      }
+    }).catch(function () {});
+  }
+  if (!URL) { cols.textContent = "아직 연결되지 않았습니다."; return; }
+  T.forEach(function (t) { load(t, true); });
+  var n = 0;
+  setInterval(function () { if (document.hidden) return; var t = T[n % T.length]; n++; load(t, false); }, 1500);
+})();
+</script>
+</body>
+</html>
