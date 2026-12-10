@@ -303,3 +303,17 @@ textarea.in.big { min-height: 170px; font-size: 1.1rem; }
 .mlv-3 { background: #e8505b; color: #fff; }
 .mrow { flex-wrap: nowrap; }
 .mrow > span:last-child { flex: 1 1 0; min-width: 0; }
+
+/* 같이 보기 */
+.board { border-top: 2px dashed var(--sky); margin-top: 6px; padding-top: 14px; display: grid; gap: 10px; }
+.btitle { margin: 0; font-weight: 800; color: var(--navy); font-size: .95rem; }
+.bq { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.btx { width: 100%; resize: vertical; min-height: 84px; }
+.brow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bname { width: 9em; flex: none; }
+.bcount { color: #5b6480; font-size: .95rem; }
+.blist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 420px; overflow: auto; }
+.bitem { background: #f4f7fb; border-radius: 12px; padding: 10px 14px; }
+.bhead { display: flex; gap: 10px; align-items: baseline; font-size: .9rem; color: #5b6480; }
+.bhead b { color: var(--navy); font-size: 1rem; }
+.btext { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
