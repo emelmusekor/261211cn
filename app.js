@@ -389,7 +389,7 @@
       case "menu": return menuHTML(b.items);
       case "open": return '<div class="opens">' + b.btns.map(openBtn).join("") + "</div>";
       case "prompt": return promptHTML(b.text);
-      case "mission": return '<div class="mission"><p class="mtitle">미션</p>' + b.items.map(function (m) { return '<p class="mrow"><span class="mlv mlv-' + (m[0] === "쉬움" ? 1 : m[0] === "보통" ? 2 : 3) + '">' + m[0] + "</span><span>" + fill(m[1], "html") + "</span></p>"; }).join("") + "</div>";
+      case "mission": return '<div class="mission"><p class="mtitle">' + (b.title || "미션") + '</p>' + b.items.map(function (m) { return '<p class="mrow"><span class="mlv mlv-' + (m[0] === "쉬움" || m[0] === "O" ? 1 : m[0] === "보통" || m[0] === "V" ? 2 : 3) + '">' + m[0] + "</span><span>" + fill(m[1], "html") + "</span></p>"; }).join("") + "</div>";
       case "line": return T("p", "line", b.text);
       case "strong": return T("p", "line strong", b.text);
       case "note":
