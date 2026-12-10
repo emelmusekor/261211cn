@@ -1,2 +1,2 @@
-window.BOARD_URL = "https://script.google.com/macros/s/AKfycbyYjVPBVXETNz5WZFyoSWPLge_sRCyN2Ozl_HeFT_e6xbtyfy3z-lKzb48KkDnDs8mB/exec";
-window.BOARD_SINCE = 1796945217730;
+window.BOARD_URL = "https://script.google.com/macros/s/AKfycbwayzoTWcz_mNP7jUTlu6ov0b2QU_Cuj4t9GHH-FxTPegZlz3upWF0PTa_NISHKCBUI/exec";
+window.BOARD_SINCE = 1796945625011;
