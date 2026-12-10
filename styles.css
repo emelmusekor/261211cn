@@ -293,3 +293,13 @@ textarea.in.big { min-height: 170px; font-size: 1.1rem; }
 .mchip code.nm { background: #fff; }
 .seg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 699px) { .segb { font-size: 1.02rem; padding: 0 4px; } }
+
+/* 미션 */
+.mission { border: 2px solid var(--navy); border-radius: 14px; padding: 12px 16px; display: grid; gap: 8px; background: #fff; }
+.mtitle { margin: 0; font-weight: 800; color: var(--navy); font-size: .95rem; letter-spacing: .04em; }
+.mrow { margin: 0; display: flex; gap: 10px; align-items: baseline; line-height: 1.5; font-size: 1.05rem; }
+.mlv { flex: none; min-width: 3.2em; text-align: center; border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: .9rem; background: var(--sky); color: var(--navy); }
+.mlv-2 { background: #0b8fd9; color: #fff; }
+.mlv-3 { background: #e8505b; color: #fff; }
+.mrow { flex-wrap: nowrap; }
+.mrow > span:last-child { flex: 1 1 0; min-width: 0; }

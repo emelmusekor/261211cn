@@ -389,6 +389,7 @@
       case "menu": return menuHTML(b.items);
       case "open": return '<div class="opens">' + b.btns.map(openBtn).join("") + "</div>";
       case "prompt": return promptHTML(b.text);
+      case "mission": return '<div class="mission"><p class="mtitle">미션</p>' + b.items.map(function (m) { return '<p class="mrow"><span class="mlv mlv-' + (m[0] === "쉬움" ? 1 : m[0] === "보통" ? 2 : 3) + '">' + m[0] + "</span><span>" + fill(m[1], "html") + "</span></p>"; }).join("") + "</div>";
       case "line": return T("p", "line", b.text);
       case "strong": return T("p", "line strong", b.text);
       case "note":
@@ -421,7 +422,7 @@
     var stuckH = st.stuck ? blocksHTML(st.stuck, st) : "";
     if (stuckH) h += '<details class="fold"><summary>막히면</summary><div class="fin">' + stuckH + "</div></details>";
     var ss = secSteps(sec.n);
-    if (sec.more && ss[ss.length - 1].id === id) h += '<details class="fold"><summary>먼저 끝났다면</summary><div class="fin">' + blocksHTML(sec.more, st) + "</div></details>";
+    if (sec.more && (sec.moreAt || ss[ss.length - 1].id) === id) h += '<details class="fold"><summary>먼저 끝났다면</summary><div class="fin">' + blocksHTML(sec.more, st) + "</div></details>";
     h += "</div></article>";
     document.getElementById("stage").innerHTML = h;
     refreshChips();
