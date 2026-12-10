@@ -2,9 +2,8 @@
 (function () {
   var URL = window.BOARD_URL || "";
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; }
-  var m = /[?&]t=([0-9a-f]{6,})/.exec(location.search);
-  if (m) ls("board_admin", m[1]);
-  var ADMIN = ls("board_admin");
+  var TCODE = "890830", TKEY = "ac300b69";
+  var ADMIN = ls("board_teacher") === "1" ? TKEY : "";
   var KEY = ls("board_key");
   if (!KEY) { KEY = Math.random().toString(36).slice(2) + Date.now().toString(36); ls("board_key", KEY); }
   function mine() { try { return JSON.parse(ls("board_mine") || "[]"); } catch (e) { return []; } }
@@ -47,7 +46,22 @@
     var ta = el("textarea", "in btx"); ta.rows = 2; ta.maxLength = 3000; ta.placeholder = "여기에 씁니다"; ta.setAttribute("aria-label", "글");
     var row = el("div", "brow"), btn = el("button", "btn primary", "올리기"), cnt = el("span", "bcount", "");
     btn.type = "button";
-    row.appendChild(name); row.appendChild(btn); row.appendChild(cnt);
+    var wipe = el("button", "bdel bwipe", "모두 지우기"); wipe.type = "button";
+    row.appendChild(name); row.appendChild(btn); row.appendChild(cnt); row.appendChild(wipe);
+    wipe.addEventListener("click", function () {
+      var code = window.prompt("코드");
+      if (code == null) return;
+      if (code.trim() !== TCODE) { cnt.textContent = "코드가 다릅니다."; return; }
+      ADMIN = TKEY; ls("board_teacher", "1");
+      var topic = "s" + box.getAttribute("data-topic");
+      wipe.disabled = true; cnt.textContent = "지우는 중";
+      fetch(URL + "?topic=" + encodeURIComponent(topic)).then(function (r) { return r.json(); }).then(function (j) {
+        var ids = ((j && j.items) || []).filter(function (it) { return it.id; }).map(function (it) { return it.id; });
+        var p = Promise.resolve();
+        ids.forEach(function (id) { p = p.then(function () { return send({ act: "del", id: id, key: TKEY }); }); });
+        return p;
+      }).catch(function () {}).then(function () { wipe.disabled = false; load(box, true); });
+    });
     box.appendChild(ta); box.appendChild(row); box.appendChild(el("ul", "blist"));
     btn.addEventListener("click", function () {
       var n = name.value.trim(), t = ta.value.trim();

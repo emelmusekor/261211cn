@@ -322,3 +322,4 @@ textarea.in.big { min-height: 170px; font-size: 1.1rem; }
 .btx { min-height: 60px; }
 .blist { max-height: none; overflow: visible; }
 .bdel { margin-left: auto; border: 0; background: none; color: #c0392b; font-weight: 700; cursor: pointer; font-size: .9rem; font-family: inherit; padding: 2px 4px; }
+.bwipe { color: #8a93ad; font-weight: 500; }
