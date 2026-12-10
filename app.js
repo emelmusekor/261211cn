@@ -395,7 +395,7 @@
       case "note":
         return T("p", "note", b.text);
       case "copyManual": return '<div class="opens"><button type="button" class="btn primary" data-act="copyManual">설명서 복사</button></div>';
-      case "saveAI": return '<p class="line"><span class="aitag">' + AI().name + "</span> " + fill(AI().save, "html") + " 마지막 줄('설명서를 다 읽었으면…')은 빼고 붙여 넣습니다. 메뉴가 안 보이면 건너뜁니다. 설명서를 붙여 넣는 방법은 언제나 됩니다.</p>";
+      case "saveAI": return '<p class="line"><span class="aitag">' + AI().name + "</span> " + fill(AI().save, "html") + " 마지막 줄('설명서를 다 읽었으면…')은 빼고 붙여 넣습니다. 메뉴가 안 보이면 건너뜁니다. 메뉴를 건너뛰어도 설명서를 채팅에 붙여 넣으면 됩니다.</p>";
       case "ui": return uiHTML(b.name, st);
     }
     return "";
