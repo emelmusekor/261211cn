@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1f5c">
+<title>내 에이전트 만들기</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<header class="top">
+  <nav class="path" id="path" aria-label="구간"></nav>
+  <div class="tools">
+    <button type="button" class="tool" data-act="drawer" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
+      <span>내 설명서</span>
+    </button>
+    <button type="button" class="tool" data-act="all" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>전체 보기</span>
+    </button>
+    <button type="button" class="tool" data-act="big" id="bigBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l5-12 5 12M5 14h6M16 18l3-7 3 7M17 16h4"/></svg>
+      <span>글자 크게</span>
+    </button>
+  </div>
+</header>
+
+<main id="main"><div id="stage"></div></main>
+
+<footer class="bar" id="bar"></footer>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <header>
+    <h2 id="drawerTitle">내 설명서</h2>
+    <button type="button" class="btn primary" data-act="copyManual">설명서 복사</button>
+    <button type="button" class="btn ghost" data-act="closeDrawer">닫기</button>
+  </header>
+  <div class="pbox manualbox" id="drawerBody"></div>
+</aside>
+
+<div class="sheet" id="all" role="dialog" aria-modal="true" aria-labelledby="allTitle" hidden>
+  <div class="sheet-in">
+    <header>
+      <h2 id="allTitle">전체 보기</h2>
+      <button type="button" class="btn ghost" data-act="closeAll">닫기</button>
+    </header>
+    <div id="allBody"></div>
+    <footer><button type="button" class="reset" data-act="reset">처음부터</button></footer>
+  </div>
+</div>
+
+<script src="steps.js?v=2"></script>
+<script src="assets/qr.js"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
