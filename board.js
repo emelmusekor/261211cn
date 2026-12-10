@@ -4,9 +4,9 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function timeText(ms) { var d = new Date(ms); function p(n) { return (n < 10 ? "0" : "") + n; } return p(d.getHours()) + ":" + p(d.getMinutes()); }
   function load(box) {
-    var list = box.querySelector(".blist"), topic = box.getAttribute("data-topic");
+    var list = box.querySelector(".blist"), topic = "s" + box.getAttribute("data-topic");
     fetch(URL + "?topic=" + encodeURIComponent(topic)).then(function (r) { return r.json(); }).then(function (j) {
-      if (box.getAttribute("data-topic") !== topic) return;
+      if ("s" + box.getAttribute("data-topic") !== topic) return;
       list.textContent = "";
       var items = (j && j.items) || [];
       box.querySelector(".bcount").textContent = items.length ? items.length + "개" : "아직 글이 없습니다";
@@ -38,7 +38,7 @@
       if (!t) { ta.focus(); return; }
       try { localStorage.setItem("board_name", n); } catch (e) {}
       send.disabled = true; send.textContent = "올리는 중";
-      fetch(URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ topic: box.getAttribute("data-topic"), name: n, text: t }) })
+      fetch(URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ topic: "s" + box.getAttribute("data-topic"), name: n, text: t }) })
         .then(function (r) { return r.json(); })
         .then(function (j) { if (j && j.ok) { ta.value = ""; load(box); } else { cnt.textContent = "올리지 못했습니다. 다시 누릅니다."; } })
         .catch(function () { cnt.textContent = "올리지 못했습니다. 다시 누릅니다."; })
