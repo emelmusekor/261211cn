@@ -190,7 +190,8 @@ window.AGENT_DATA = (function () {
   var steps = [
     /* ---------- 시작 ---------- */
     { id: "0-1", short: "오늘 만드는 것", text: "오늘 만드는 것",
-      blocks: [{ t: "ui", name: "intro" },
+      blocks: [{ t: "open", btns: [{ label: "강사 소개", url: "https://emelmusekor.github.io/CV/" }] },
+               { t: "ui", name: "intro" },
                { t: "line", text: "오늘 하는 일은 세 가지입니다. AI에게 맡기기(O), 맞는지 확인하기(V), 내 일에 옮겨 쓰기(T)." }] },
     { id: "0-2", short: "첫 출강 타이쿤", text: "게임으로 시작합니다. 프리랜서 강사 게임을 10분 동안 합니다.",
       blocks: [{ t: "open", btns: [{ label: "첫 출강 열기", url: "https://emelmusekor.github.io/job-tycoon/lecturer/" }] },
